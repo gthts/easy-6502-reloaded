@@ -212,4 +212,7 @@ export const de = {
   'ref.varRead': '**Taktzahl:** Ein „+“ bedeutet: +1 Takt, wenn die Adresse beim Addieren von `X`/`Y` auf eine andere Seite (anderes höherwertiges Byte) fällt, zum Beispiel `$03F0` + `$20` = `$0410`. Bleibt sie auf derselben Seite, gilt die kleinere Zahl.',
   'ref.varBranch': '**Taktzahl:** 2 Takte, wenn nicht gesprungen wird; 3, wenn gesprungen wird und das Ziel auf derselben Seite wie der folgende Befehl liegt; 4, wenn das Ziel auf einer anderen Seite liegt.',
   'ref.fixedCycles': '**Taktzahl:** immer gleich, auch bei Seitenüberschreitung.',
+  'ref.flag': 'Flag',
+  'ref.flagValue': 'Wert nach dem Befehl',
+  'ref.flagOthers': 'Alle übrigen Flags bleiben unverändert.',
 };

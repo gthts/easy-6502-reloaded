@@ -367,3 +367,7 @@ dialog#about::backdrop { background: rgb(0 0 0 / 0.5); }
 
 /* Farbmuster der Bildschirmfarben in Tabellen */
 .swatch { display: inline-block; width: 1.6em; height: 1em; margin-right: 0.5em; vertical-align: -0.15em; border: 1px solid var(--border-strong); border-radius: 3px; }
+
+/* Referenz: Regeln, wann ein Flag welchen Wert erhält */
+.ref-flagrules td { vertical-align: top; }
+.ref-flagrules td:first-child { width: 3em; text-align: center; font-weight: 700; }

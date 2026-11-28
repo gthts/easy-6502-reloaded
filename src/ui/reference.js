@@ -178,6 +178,28 @@ export function createReference({ ui, reveal, onChapter, chapterTitle, onSend, o
     if (eff.size === 0) fl.append(el('span', 'muted', ` ${t('ref.notAffected')}`));
     detail.append(fl);
 
+    // Wann welches Flag welchen Wert erhält
+    if (eff.size) {
+      const fw = el('div', 'tbl ref-flagrules');
+      const ft = document.createElement('table');
+      const fh = ft.createTHead().insertRow();
+      for (const k of ['ref.flag', 'ref.flagValue']) fh.append(Object.assign(document.createElement('th'), { textContent: t(k) }));
+      const fb = ft.createTBody();
+      for (const f of FLAG_ORDER.filter((x) => eff.has(x))) {
+        const row = fb.insertRow();
+        row.insertCell().append(Object.assign(document.createElement('code'), { textContent: f }));
+        inline(row.insertCell(), text.flags[f]);
+      }
+      fw.append(ft);
+      detail.append(fw);
+      if (text.flagNote) {
+        const n = el('p', 'small');
+        inline(n, text.flagNote);
+        detail.append(n);
+      }
+      detail.append(el('p', 'small muted', t('ref.flagOthers')));
+    }
+
     const p = el('p');
     inline(p, text.text);
     detail.append(p);

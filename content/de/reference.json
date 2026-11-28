@@ -74,6 +74,10 @@
       "example": {
         "code": "LDA #$80      ; A = $80, das oberste Bit setzt N\nBRK",
         "expect": "A:80,N:1"
+      },
+      "flags": {
+        "N": "1, wenn Bit 7 des geladenen Werts gesetzt ist (`$80` bis `$FF`), sonst 0.",
+        "Z": "1, wenn der geladene Wert `$00` ist, sonst 0."
       }
     },
     "LDX": {
@@ -82,6 +86,10 @@
       "example": {
         "code": "LDX #$00      ; X = 0, Z wird 1\nBRK",
         "expect": "X:00,Z:1"
+      },
+      "flags": {
+        "N": "1, wenn Bit 7 des geladenen Werts gesetzt ist (`$80` bis `$FF`), sonst 0.",
+        "Z": "1, wenn der geladene Wert `$00` ist, sonst 0."
       }
     },
     "LDY": {
@@ -90,6 +98,10 @@
       "example": {
         "code": "LDY #$7F      ; Y = $7F\nBRK",
         "expect": "Y:7F,N:0"
+      },
+      "flags": {
+        "N": "1, wenn Bit 7 des geladenen Werts gesetzt ist (`$80` bis `$FF`), sonst 0.",
+        "Z": "1, wenn der geladene Wert `$00` ist, sonst 0."
       }
     },
     "STA": {
@@ -122,6 +134,10 @@
       "example": {
         "code": "LDA #$2A\nTAX           ; X = A\nBRK",
         "expect": "A:2A,X:2A"
+      },
+      "flags": {
+        "N": "1, wenn Bit 7 des übertragenen Werts gesetzt ist (`$80` bis `$FF`), sonst 0.",
+        "Z": "1, wenn der übertragene Wert `$00` ist, sonst 0."
       }
     },
     "TAY": {
@@ -130,6 +146,10 @@
       "example": {
         "code": "LDA #$2B\nTAY           ; Y = A\nBRK",
         "expect": "A:2B,Y:2B"
+      },
+      "flags": {
+        "N": "1, wenn Bit 7 des übertragenen Werts gesetzt ist (`$80` bis `$FF`), sonst 0.",
+        "Z": "1, wenn der übertragene Wert `$00` ist, sonst 0."
       }
     },
     "TXA": {
@@ -138,6 +158,10 @@
       "example": {
         "code": "LDX #$2C\nTXA           ; A = X\nBRK",
         "expect": "A:2C,X:2C"
+      },
+      "flags": {
+        "N": "1, wenn Bit 7 des übertragenen Werts gesetzt ist (`$80` bis `$FF`), sonst 0.",
+        "Z": "1, wenn der übertragene Wert `$00` ist, sonst 0."
       }
     },
     "TYA": {
@@ -146,6 +170,10 @@
       "example": {
         "code": "LDY #$2D\nTYA           ; A = Y\nBRK",
         "expect": "A:2D,Y:2D"
+      },
+      "flags": {
+        "N": "1, wenn Bit 7 des übertragenen Werts gesetzt ist (`$80` bis `$FF`), sonst 0.",
+        "Z": "1, wenn der übertragene Wert `$00` ist, sonst 0."
       }
     },
     "TSX": {
@@ -154,6 +182,10 @@
       "example": {
         "code": "TSX           ; X = SP, zu Beginn $FF\nBRK",
         "expect": "X:FF,N:1"
+      },
+      "flags": {
+        "N": "1, wenn Bit 7 des Stapelzeigers (nun in `X`) gesetzt ist (`$80` bis `$FF`), sonst 0.",
+        "Z": "1, wenn der Stapelzeiger `$00` ist, sonst 0."
       }
     },
     "TXS": {
@@ -178,6 +210,10 @@
       "example": {
         "code": "LDA #$11\nPHA\nLDA #$00\nPLA           ; A = $11 vom Stapel\nBRK",
         "expect": "A:11"
+      },
+      "flags": {
+        "N": "1, wenn Bit 7 des vom Stapel geholten Werts gesetzt ist (`$80` bis `$FF`), sonst 0.",
+        "Z": "1, wenn der geholte Wert `$00` ist, sonst 0."
       }
     },
     "PHP": {
@@ -194,6 +230,14 @@
       "example": {
         "code": "LDA #$01\nPHA\nPLP           ; Flags = %00000001, nur C ist gesetzt\nBRK",
         "expect": "C:1,Z:0"
+      },
+      "flags": {
+        "N": "Erhält Bit 7 des vom Stapel geholten Statusbytes.",
+        "V": "Erhält Bit 6 des vom Stapel geholten Statusbytes.",
+        "D": "Erhält Bit 3 des vom Stapel geholten Statusbytes.",
+        "I": "Erhält Bit 2 des vom Stapel geholten Statusbytes.",
+        "Z": "Erhält Bit 1 des vom Stapel geholten Statusbytes.",
+        "C": "Erhält Bit 0 des vom Stapel geholten Statusbytes."
       }
     },
     "ADC": {
@@ -202,7 +246,14 @@
       "example": {
         "code": "CLC           ; Übertrag löschen\nLDA #$15\nADC #$23      ; A = $38\nBRK",
         "expect": "A:38,C:0"
-      }
+      },
+      "flags": {
+        "N": "1, wenn Bit 7 des Ergebnisses in `A` gesetzt ist (`$80` bis `$FF`), sonst 0.",
+        "V": "1, wenn beide Summanden dasselbe Vorzeichen (Bit 7) haben, das Ergebnis aber das andere: positiv + positiv ergibt negativ (`$50` + `$50`) oder negativ + negativ ergibt positiv (`$90` + `$90`). Als Zahlen mit Vorzeichen liegt die Summe dann außerhalb von −128 bis +127. Sonst 0.",
+        "Z": "1, wenn das Ergebnis in `A` `$00` ist, sonst 0.",
+        "C": "1, wenn `A` + Operand + `C` größer als 255 (`$FF`) ist (Übertrag), sonst 0. Im Dezimalmodus: 1, wenn die Summe größer als 99 ist."
+      },
+      "flagNote": "Im Dezimalmodus (`D` = 1) ist beim NMOS-6502 nur `C` verlässlich: `Z` richtet sich nach der binären Summe, `N` und `V` nach einem Zwischenergebnis."
     },
     "SBC": {
       "name": "Subtrahieren mit Übertrag",
@@ -210,7 +261,14 @@
       "example": {
         "code": "SEC           ; nichts geliehen\nLDA #$50\nSBC #$18      ; A = $38\nBRK",
         "expect": "A:38,C:1"
-      }
+      },
+      "flags": {
+        "N": "1, wenn Bit 7 des Ergebnisses in `A` gesetzt ist (`$80` bis `$FF`), sonst 0.",
+        "V": "1, wenn `A` und Operand verschiedene Vorzeichen (Bit 7) haben und das Ergebnis das Vorzeichen des Operanden bekommt (`$50` − `$B0`, `$D0` − `$70`). Als Zahlen mit Vorzeichen liegt die Differenz dann außerhalb von −128 bis +127. Sonst 0.",
+        "Z": "1, wenn das Ergebnis in `A` `$00` ist, sonst 0.",
+        "C": "1, wenn **nicht** geliehen werden musste: `A` ist (ohne Vorzeichen) mindestens so groß wie Operand + (1 − `C`). 0, wenn geliehen wurde, das Ergebnis also unter 0 gefallen wäre."
+      },
+      "flagNote": "Im Dezimalmodus (`D` = 1) werden die Flags beim NMOS-6502 wie bei der binären Subtraktion gesetzt; nur `A` wird dezimal berichtigt."
     },
     "AND": {
       "name": "Bitweise Und-Verknüpfung",
@@ -218,6 +276,10 @@
       "example": {
         "code": "LDA #$DB\nAND #$0F      ; nur das untere Halbbyte bleibt\nBRK",
         "expect": "A:0B"
+      },
+      "flags": {
+        "N": "1, wenn Bit 7 des Ergebnisses in `A` gesetzt ist (`$80` bis `$FF`), sonst 0.",
+        "Z": "1, wenn das Ergebnis in `A` `$00` ist, sonst 0. Das heißt: `A` und Operand haben kein gesetztes Bit gemeinsam."
       }
     },
     "ORA": {
@@ -226,6 +288,10 @@
       "example": {
         "code": "LDA #$0A\nORA #$05      ; Bits vereinigen\nBRK",
         "expect": "A:0F"
+      },
+      "flags": {
+        "N": "1, wenn Bit 7 des Ergebnisses in `A` gesetzt ist (`$80` bis `$FF`), sonst 0.",
+        "Z": "1, wenn das Ergebnis in `A` `$00` ist, sonst 0. Das geschieht nur, wenn `A` und Operand beide 0 waren."
       }
     },
     "EOR": {
@@ -234,6 +300,10 @@
       "example": {
         "code": "LDA #$FF\nEOR #$0F      ; unteres Halbbyte umkehren\nBRK",
         "expect": "A:F0,N:1"
+      },
+      "flags": {
+        "N": "1, wenn Bit 7 des Ergebnisses in `A` gesetzt ist (`$80` bis `$FF`), sonst 0.",
+        "Z": "1, wenn das Ergebnis in `A` `$00` ist, sonst 0. Das heißt: `A` und Operand waren gleich."
       }
     },
     "BIT": {
@@ -242,6 +312,11 @@
       "example": {
         "code": "LDA #$C0\nSTA $10\nLDA #$01\nBIT $10        ; $01 und $C0 haben kein gemeinsames Bit: Z=1; N und V kommen aus $C0\nBRK",
         "expect": "A:01,Z:1,N:1,V:1"
+      },
+      "flags": {
+        "N": "Erhält **Bit 7 des Operanden** (unabhängig von `A`).",
+        "V": "Erhält **Bit 6 des Operanden** (unabhängig von `A`).",
+        "Z": "1, wenn `A` UND Operand `$00` ergibt (kein gemeinsames gesetztes Bit), sonst 0. `A` bleibt unverändert."
       }
     },
     "ASL": {
@@ -250,6 +325,11 @@
       "example": {
         "code": "LDA #$41\nASL A         ; verdoppeln: $82\nBRK",
         "expect": "A:82,C:0,N:1"
+      },
+      "flags": {
+        "N": "Erhält das **alte Bit 6**, das nach Bit 7 rückt.",
+        "Z": "1, wenn das Ergebnis `$00` ist, sonst 0.",
+        "C": "Erhält das **alte Bit 7** (das links hinausgeschobene Bit)."
       }
     },
     "LSR": {
@@ -258,6 +338,11 @@
       "example": {
         "code": "LDA #$03\nLSR A         ; halbieren: 1, das Bit 0 landet im Carry\nBRK",
         "expect": "A:01,C:1"
+      },
+      "flags": {
+        "N": "Immer 0, weil in Bit 7 eine 0 nachrückt.",
+        "Z": "1, wenn das Ergebnis `$00` ist, sonst 0.",
+        "C": "Erhält das **alte Bit 0** (das rechts hinausgeschobene Bit)."
       }
     },
     "ROL": {
@@ -266,6 +351,11 @@
       "example": {
         "code": "SEC\nLDA #$80\nROL A         ; Bit 7 geht ins Carry, das alte Carry nach Bit 0\nBRK",
         "expect": "A:01,C:1"
+      },
+      "flags": {
+        "N": "Erhält das **alte Bit 6**, das nach Bit 7 rückt.",
+        "Z": "1, wenn das Ergebnis `$00` ist, sonst 0.",
+        "C": "Erhält das **alte Bit 7** (das links hinausgeschobene Bit)."
       }
     },
     "ROR": {
@@ -274,6 +364,11 @@
       "example": {
         "code": "SEC\nLDA #$02\nROR A         ; das alte Carry kommt nach Bit 7\nBRK",
         "expect": "A:81,C:0"
+      },
+      "flags": {
+        "N": "Erhält das **alte Carry**, das nach Bit 7 rückt.",
+        "Z": "1, wenn das Ergebnis `$00` ist, sonst 0.",
+        "C": "Erhält das **alte Bit 0** (das rechts hinausgeschobene Bit)."
       }
     },
     "INC": {
@@ -282,6 +377,10 @@
       "example": {
         "code": "LDA #$FF\nSTA $10\nINC $10       ; $FF + 1 = 0\nBRK",
         "expect": "$0010:00,Z:1"
+      },
+      "flags": {
+        "N": "1, wenn Bit 7 des neuen Werts in der Speicherzelle gesetzt ist (`$80` bis `$FF`), sonst 0.",
+        "Z": "1, wenn der neue Wert in der Speicherzelle `$00` ist, sonst 0. (vorher `$FF`)"
       }
     },
     "DEC": {
@@ -290,6 +389,10 @@
       "example": {
         "code": "LDA #$01\nSTA $10\nDEC $10       ; 1 - 1 = 0\nBRK",
         "expect": "$0010:00,Z:1"
+      },
+      "flags": {
+        "N": "1, wenn Bit 7 des neuen Werts in der Speicherzelle gesetzt ist (`$80` bis `$FF`), sonst 0.",
+        "Z": "1, wenn der neue Wert in der Speicherzelle `$00` ist, sonst 0. (vorher `$01`)"
       }
     },
     "INX": {
@@ -298,6 +401,10 @@
       "example": {
         "code": "LDX #$09\nINX\nBRK",
         "expect": "X:0A"
+      },
+      "flags": {
+        "N": "1, wenn Bit 7 des neuen Werts in `X` gesetzt ist (`$80` bis `$FF`), sonst 0.",
+        "Z": "1, wenn der neue Wert in `X` `$00` ist, sonst 0. (vorher `$FF`)"
       }
     },
     "INY": {
@@ -306,6 +413,10 @@
       "example": {
         "code": "LDY #$FF\nINY           ; läuft auf 0 über\nBRK",
         "expect": "Y:00,Z:1"
+      },
+      "flags": {
+        "N": "1, wenn Bit 7 des neuen Werts in `Y` gesetzt ist (`$80` bis `$FF`), sonst 0.",
+        "Z": "1, wenn der neue Wert in `Y` `$00` ist, sonst 0. (vorher `$FF`)"
       }
     },
     "DEX": {
@@ -314,6 +425,10 @@
       "example": {
         "code": "LDX #$01\nDEX\nBRK",
         "expect": "X:00,Z:1"
+      },
+      "flags": {
+        "N": "1, wenn Bit 7 des neuen Werts in `X` gesetzt ist (`$80` bis `$FF`), sonst 0.",
+        "Z": "1, wenn der neue Wert in `X` `$00` ist, sonst 0. (vorher `$01`)"
       }
     },
     "DEY": {
@@ -322,6 +437,10 @@
       "example": {
         "code": "LDY #$00\nDEY           ; läuft auf $FF zurück\nBRK",
         "expect": "Y:FF,N:1"
+      },
+      "flags": {
+        "N": "1, wenn Bit 7 des neuen Werts in `Y` gesetzt ist (`$80` bis `$FF`), sonst 0.",
+        "Z": "1, wenn der neue Wert in `Y` `$00` ist, sonst 0. (vorher `$01`)"
       }
     },
     "CMP": {
@@ -330,6 +449,11 @@
       "example": {
         "code": "LDA #$10\nCMP #$10      ; gleich: Z=1, C=1\nBRK",
         "expect": "Z:1,C:1"
+      },
+      "flags": {
+        "N": "Bit 7 der Differenz `A` − Operand (auf 8 Bit gekürzt). Welche Zahl größer ist, zeigt verlässlich nur `C`.",
+        "Z": "1, wenn `A` gleich dem Operanden ist, sonst 0.",
+        "C": "1, wenn `A` größer oder gleich dem Operanden ist (ohne Vorzeichen); 0, wenn `A` kleiner ist."
       }
     },
     "CPX": {
@@ -338,6 +462,11 @@
       "example": {
         "code": "LDX #$05\nCPX #$08      ; X ist kleiner: C=0\nBRK",
         "expect": "Z:0,C:0,N:1"
+      },
+      "flags": {
+        "N": "Bit 7 der Differenz `X` − Operand (auf 8 Bit gekürzt). Welche Zahl größer ist, zeigt verlässlich nur `C`.",
+        "Z": "1, wenn `X` gleich dem Operanden ist, sonst 0.",
+        "C": "1, wenn `X` größer oder gleich dem Operanden ist (ohne Vorzeichen); 0, wenn `X` kleiner ist."
       }
     },
     "CPY": {
@@ -346,6 +475,11 @@
       "example": {
         "code": "LDY #$09\nCPY #$08      ; Y ist größer: C=1, Z=0\nBRK",
         "expect": "Z:0,C:1"
+      },
+      "flags": {
+        "N": "Bit 7 der Differenz `Y` − Operand (auf 8 Bit gekürzt). Welche Zahl größer ist, zeigt verlässlich nur `C`.",
+        "Z": "1, wenn `Y` gleich dem Operanden ist, sonst 0.",
+        "C": "1, wenn `Y` größer oder gleich dem Operanden ist (ohne Vorzeichen); 0, wenn `Y` kleiner ist."
       }
     },
     "BCC": {
@@ -442,6 +576,14 @@
       "example": {
         "code": "LDA #>target   ; Rückkehradresse und Flags auf den Stapel\nPHA\nLDA #<target\nPHA\nLDA #$00\nPHA\nRTI            ; holt Flags und Adresse und springt nach target\nLDX #$01      ; wird übersprungen\ntarget:\nLDX #$02\nBRK",
         "expect": "X:02"
+      },
+      "flags": {
+        "N": "Erhält Bit 7 des vom Stapel geholten Statusbytes.",
+        "V": "Erhält Bit 6 des vom Stapel geholten Statusbytes.",
+        "D": "Erhält Bit 3 des vom Stapel geholten Statusbytes.",
+        "I": "Erhält Bit 2 des vom Stapel geholten Statusbytes.",
+        "Z": "Erhält Bit 1 des vom Stapel geholten Statusbytes.",
+        "C": "Erhält Bit 0 des vom Stapel geholten Statusbytes."
       }
     },
     "BRK": {
@@ -450,7 +592,11 @@
       "example": {
         "code": "LDA #$01\nBRK            ; hier hält das Programm an\nLDA #$02      ; wird nicht mehr ausgeführt",
         "expect": "A:01"
-      }
+      },
+      "flags": {
+        "I": "Wird immer 1."
+      },
+      "flagNote": "Dieser Emulator hält bei `BRK` an; dabei bleiben Flags, Stapel und `I` unverändert."
     },
     "NOP": {
       "name": "Nichts tun",
@@ -466,6 +612,9 @@
       "example": {
         "code": "SEC\nCLC            ; Carry wieder auf 0\nBRK",
         "expect": "C:0"
+      },
+      "flags": {
+        "C": "Wird immer 0."
       }
     },
     "CLD": {
@@ -474,6 +623,9 @@
       "example": {
         "code": "SED\nCLD            ; wieder binär rechnen\nBRK",
         "expect": "D:0"
+      },
+      "flags": {
+        "D": "Wird immer 0."
       }
     },
     "CLI": {
@@ -482,6 +634,9 @@
       "example": {
         "code": "CLI            ; I = 0 (ohne Wirkung in dieser Umgebung)\nBRK",
         "expect": "I:0"
+      },
+      "flags": {
+        "I": "Wird immer 0."
       }
     },
     "CLV": {
@@ -490,6 +645,9 @@
       "example": {
         "code": "CLC\nLDA #$50\nADC #$50      ; V = 1\nCLV            ; V = 0\nBRK",
         "expect": "V:0"
+      },
+      "flags": {
+        "V": "Wird immer 0."
       }
     },
     "SEC": {
@@ -498,6 +656,9 @@
       "example": {
         "code": "SEC            ; Carry auf 1\nBRK",
         "expect": "C:1"
+      },
+      "flags": {
+        "C": "Wird immer 1."
       }
     },
     "SED": {
@@ -506,6 +667,9 @@
       "example": {
         "code": "SED            ; Dezimalmodus\nCLC\nLDA #$19\nADC #$28      ; 19 + 28 = 47 (dezimal gerechnet)\nBRK",
         "expect": "A:47"
+      },
+      "flags": {
+        "D": "Wird immer 1."
       }
     },
     "SEI": {
@@ -514,6 +678,9 @@
       "example": {
         "code": "CLI\nSEI            ; I = 1 (ohne Wirkung in dieser Umgebung)\nBRK",
         "expect": "I:1"
+      },
+      "flags": {
+        "I": "Wird immer 1."
       }
     }
   }
