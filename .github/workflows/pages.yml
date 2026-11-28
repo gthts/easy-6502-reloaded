@@ -28,8 +28,8 @@ jobs:
           DORMANN_BIN: ${{ runner.temp }}/6502_functional_test.bin
 
   deploy:
-    # Nur nach einem Push auf main, und nur wenn die Tests bestanden sind
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Nur auf main (nach einem Push oder von Hand gestartet), und nur wenn die Tests bestanden sind
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: test
     runs-on: ubuntu-latest
     permissions:
